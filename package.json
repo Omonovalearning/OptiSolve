@@ -1,0 +1,30 @@
+{
+  "name": "optisolve-app",
+  "version": "2.0.0",
+  "private": true,
+  "description": "OptiSolve v2.0.0 - Offline Operations Research & Quantitative Methods Studio (12 Models)",
+  "author": "Omer Mohammed (@tkx7b)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Omonovalearning/OptiSolve.git"
+  },
+  "scripts": {
+    "build": "echo 'Static web app ready in www/'",
+    "sync": "npx cap sync",
+    "android": "npx cap open android",
+    "ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/app": "^6.0.2",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/ios": "^6.2.0",
+    "@capacitor/screen-orientation": "^6.0.3",
+    "@capacitor/splash-screen": "^6.0.3",
+    "@capacitor/status-bar": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0"
+  }
+}

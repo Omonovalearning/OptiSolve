@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    
+    
+    <linearGradient id="ringGrad" x1="12%" y1="88%" x2="85%" y2="12%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="35%" stop-color="#99F6E4"/>
+      <stop offset="72%" stop-color="#F0FDFA"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="ringInnerRim" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F766E" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.80"/>
+    </linearGradient>
+    <linearGradient id="badgeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="52%" stop-color="#0B333C"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="innerFill" x1="10%" y1="90%" x2="90%" y2="10%">
+      <stop offset="0%" stop-color="#08242C" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#0D4F4C" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="fUpper" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0.40"/>
+    </linearGradient>
+    <linearGradient id="fRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F766E" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.58"/>
+    </linearGradient>
+    <linearGradient id="fLower" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D9488" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0.52"/>
+    </linearGradient>
+    <linearGradient id="optTrajectory" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.30"/>
+      <stop offset="52%" stop-color="#99F6E4" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#FCD34D" stop-opacity="1.0"/>
+    </linearGradient>
+    <radialGradient id="goldHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.62"/>
+      <stop offset="42%" stop-color="#F59E0B" stop-opacity="0.28"/>
+      <stop offset="76%" stop-color="#F59E0B" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="goldOrb" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="28%" stop-color="#FCD34D"/>
+      <stop offset="70%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </radialGradient>
+    <clipPath id="innerClip">
+      <path d="M 479.58 283.20 Q 512.00 264.48 544.42 283.20 L 693.93 369.52 Q 726.36 388.24 726.36 425.68 L 726.36 598.32 Q 726.36 635.76 693.93 654.48 L 544.42 740.80 Q 512.00 759.52 479.58 740.80 L 330.07 654.48 Q 297.64 635.76 297.64 598.32 L 297.64 425.68 Q 297.64 388.24 330.07 369.52 Z"/>
+    </clipPath>
+    
+  </defs>
+  
+  
+    <g id="hex-o-simplex">
+      
+        <path d="M 434.54 169.84 Q 512.00 125.12 589.46 169.84 L 769.59 273.84 Q 847.05 318.56 847.05 408.00 L 847.05 616.00 Q 847.05 705.44 769.59 750.16 L 589.46 854.16 Q 512.00 898.88 434.54 854.16 L 254.41 750.16 Q 176.95 705.44 176.95 616.00 L 176.95 408.00 Q 176.95 318.56 254.41 273.84 Z" fill="url(#badgeBg)"/>
+        <path d="M 434.54 169.84 Q 512.00 125.12 589.46 169.84 L 769.59 273.84 Q 847.05 318.56 847.05 408.00 L 847.05 616.00 Q 847.05 705.44 769.59 750.16 L 589.46 854.16 Q 512.00 898.88 434.54 854.16 L 254.41 750.16 Q 176.95 705.44 176.95 616.00 L 176.95 408.00 Q 176.95 318.56 254.41 273.84 Z" fill="none" stroke="#2DD4BF" stroke-opacity="0.32" stroke-width="5.2"/>
+        
+
+      <!-- Soft dark elevation drop shadow directly under the Hex-O ring -->
+      <path d="M 463.36 211.44 Q 512.00 183.36 560.64 211.44 L 747.97 319.60 Q 796.61 347.68 796.61 403.84 L 796.61 620.16 Q 796.61 676.32 747.97 704.40 L 560.64 812.56 Q 512.00 840.64 463.36 812.56 L 276.03 704.40 Q 227.39 676.32 227.39 620.16 L 227.39 403.84 Q 227.39 347.68 276.03 319.60 Z" fill="none" stroke="#020617" stroke-opacity="0.42"
+            stroke-width="77.0" stroke-linejoin="round"
+            transform="translate(0, 12.5)"/>
+
+      <!-- Inner feasible region base -->
+      <path d="M 479.58 283.20 Q 512.00 264.48 544.42 283.20 L 693.93 369.52 Q 726.36 388.24 726.36 425.68 L 726.36 598.32 Q 726.36 635.76 693.93 654.48 L 544.42 740.80 Q 512.00 759.52 479.58 740.80 L 330.07 654.48 Q 297.64 635.76 297.64 598.32 L 297.64 425.68 Q 297.64 388.24 330.07 369.52 Z" fill="url(#innerFill)"/>
+
+      <!-- Simplex low-poly facets & optimal path -->
+      <g clip-path="url(#innerClip)">
+        <polygon points="297.64,388.24 512.00,264.48 726.36,388.24 499.52,528.64" fill="url(#fUpper)"/>
+        <polygon points="499.52,528.64 726.36,388.24 726.36,635.76 512.00,759.52" fill="url(#fRight)"/>
+        <polygon points="297.64,388.24 499.52,528.64 512.00,759.52 297.64,635.76" fill="url(#fLower)"/>
+        <line x1="33.6" y1="345.6" x2="678.4" y2="990.4" stroke="#CCFBF1" stroke-opacity="0.14" stroke-width="2.9" stroke-dasharray="9.4 11.4"/><line x1="132.4" y1="246.8" x2="777.2" y2="891.6" stroke="#CCFBF1" stroke-opacity="0.14" stroke-width="2.9" stroke-dasharray="9.4 11.4"/><line x1="236.4" y1="142.8" x2="881.2" y2="787.6" stroke="#CCFBF1" stroke-opacity="0.14" stroke-width="2.9" stroke-dasharray="9.4 11.4"/><line x1="330.0" y1="49.2" x2="974.8" y2="694.0" stroke="#CCFBF1" stroke-opacity="0.14" stroke-width="2.9" stroke-dasharray="9.4 11.4"/>
+
+        <!-- Subtle interior constraint axes -->
+        <line x1="297.64" y1="388.24" x2="499.52" y2="528.64"
+              stroke="#99F6E4" stroke-opacity="0.28" stroke-width="4.2" stroke-linecap="round"/>
+        <line x1="512.00" y1="759.52" x2="499.52" y2="528.64"
+              stroke="#5EEAD4" stroke-opacity="0.24" stroke-width="4.2" stroke-linecap="round"/>
+
+        <!-- Luminous optimal simplex trajectory rising toward the gold optimal vertex -->
+        <polyline points="297.64,635.76 499.52,528.64 726.36,388.24"
+                  fill="none" stroke="url(#optTrajectory)" stroke-width="13.5"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Fine crisp edge sheen around inner feasible boundary -->
+        <path d="M 479.58 283.20 Q 512.00 264.48 544.42 283.20 L 693.93 369.52 Q 726.36 388.24 726.36 425.68 L 726.36 598.32 Q 726.36 635.76 693.93 654.48 L 544.42 740.80 Q 512.00 759.52 479.58 740.80 L 330.07 654.48 Q 297.64 635.76 297.64 598.32 L 297.64 425.68 Q 297.64 388.24 330.07 369.52 Z" fill="none" stroke="#99F6E4" stroke-opacity="0.26" stroke-width="3.1"/>
+      </g>
+
+      <!-- Subtle simplex pivot marker inside the feasible region -->
+      <circle cx="499.52" cy="528.64" r="15.6"
+              fill="#0F172A" stroke="#5EEAD4" stroke-width="6.2"/>
+
+      <!-- Clean bold Hex-O Simplex primary outer ring (forms strong iconic "O" silhouette) -->
+      <path d="M 463.36 211.44 Q 512.00 183.36 560.64 211.44 L 747.97 319.60 Q 796.61 347.68 796.61 403.84 L 796.61 620.16 Q 796.61 676.32 747.97 704.40 L 560.64 812.56 Q 512.00 840.64 463.36 812.56 L 276.03 704.40 Q 227.39 676.32 227.39 620.16 L 227.39 403.84 Q 227.39 347.68 276.03 319.60 Z" fill="none" stroke="url(#ringGrad)"
+            stroke-width="58.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <!-- Subtle top-right crisp bevel highlight -->
+      <path d="M 463.36 211.44 Q 512.00 183.36 560.64 211.44 L 747.97 319.60 Q 796.61 347.68 796.61 403.84 L 796.61 620.16 Q 796.61 676.32 747.97 704.40 L 560.64 812.56 Q 512.00 840.64 463.36 812.56 L 276.03 704.40 Q 227.39 676.32 227.39 620.16 L 227.39 403.84 Q 227.39 347.68 276.03 319.60 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.34"
+            stroke-width="14.0" stroke-linejoin="round"/>
+
+      <!-- Optimal Solution Vertex (Gold #F59E0B) seated seamlessly on top-right corner -->
+      <circle cx="784.90" cy="354.44" r="99.8" fill="url(#goldHalo)"/>
+      <circle cx="784.90" cy="354.44" r="58.2" fill="#0F172A"/>
+      <circle cx="784.90" cy="354.44" r="40.6" fill="url(#goldOrb)"/>
+      <!-- Specular jewel highlight -->
+      <circle cx="772.94" cy="342.48" r="12.0"
+              fill="#FEF3C7" fill-opacity="0.90"/>
+    </g>
+    
+</svg>
