@@ -1,5 +1,33 @@
 /* OptiSolve v2.0.0 - Emerald Green & Dark Blue Theme | Cairo Typography */
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+/* Local offline Cairo font faces (bundled in ./fonts/) */
+@font-face {
+  font-family: 'Cairo';
+  src: url('./fonts/Cairo-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cairo';
+  src: url('./fonts/Cairo-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cairo';
+  src: url('./fonts/Cairo-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cairo';
+  src: url('./fonts/Cairo-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --bg-deep: #0b1120;
@@ -840,3 +868,86 @@ body.light{--bg-deep:#eef2f7;--bg-main:#f8fafc;--bg-card:#fff;--bg-card-hover:#e
 @media print{body,body *:not(#modelResult *){overflow:visible!important;height:auto!important}}
 @media print{:root,body,body.light{color-scheme:light}html,body,body *:not(svg *):not([style*="background"]){background:#fff!important;background-image:none!important;box-shadow:none!important;text-shadow:none!important}body::before,body::after{display:none!important}#modelResult,#modelResult *{color:#000!important;border-color:#888!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media print{#langToggle,.theme-btn{display:none!important}}
+
+/* --- OptiSolve Extended Modules UI --- */
+.subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.subtab {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.subtab:hover {
+  border-color: var(--emerald);
+  color: var(--text-main);
+}
+.subtab.active {
+  background: var(--emerald-dark);
+  border-color: var(--emerald);
+  color: #ffffff;
+  box-shadow: 0 4px 14px var(--emerald-glow);
+}
+.svg-chart {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  display: block;
+  margin: 14px auto;
+  color: var(--text-main);
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px;
+}
+.cell-highlight,
+tr.cell-highlight td {
+  background: var(--emerald-soft);
+  color: var(--text-main);
+  font-weight: 700;
+}
+.panel textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.92rem;
+  resize: vertical;
+}
+.panel textarea:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--emerald-glow);
+}
+.alert-info {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--text-main);
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  margin: 8px 0;
+  font-size: 0.88rem;
+}
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.84rem;
+}
+.field.wide {
+  grid-column: span 2;
+}
+@media (max-width: 600px) {
+  .field.wide { grid-column: span 1; }
+}

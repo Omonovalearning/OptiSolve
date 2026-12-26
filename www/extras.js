@@ -67,11 +67,19 @@
   document.addEventListener('change', (e) => {
     const row = e.target.closest('.dims-row');
     const btn = row && row.querySelector('button[id$="Resize"]');
-    if (!btn || e.target.tagName !== 'INPUT') return;
+    if (!btn || e.target.type !== 'number') return;
     const saved = [...document.querySelectorAll('input[id], select[id]')].map(x => [x.id, x.value, x.closest('.dims-row')]);
     btn.click();
-    saved.forEach(([id, val, dim]) => { if (!dim && $(id)) $(id).value = val; else if (dim && $(id) && $(id).tagName === 'SELECT') $(id).value = val; });
+    saved.forEach(([id, val, dim]) => { const x = $(id); if (x && (!dim || x.tagName === 'SELECT' || x.value === '')) x.value = val; });
   });
+  // quantities, costs and times cannot be negative
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#btnSolve')) return;
+    const neg = [...document.querySelectorAll('#viewRoot input[type=number]')].some(x => /^(tr_|be[A-Z]|sc_|pt_)/.test(x.id) && parseFloat(x.value) < 0);
+    if (!neg) return;
+    e.stopImmediatePropagation();
+    $('modelResult').innerHTML = `<div class="panel"><div class="alert alert-error">${L('لا يمكن إدخال قيم سالبة للكميات أو التكاليف أو الأزمنة.', 'Quantities, costs and times cannot be negative.')}</div></div>`;
+  }, true);
   const b = document.createElement('button');
   b.type = 'button'; b.textContent = '◐'; b.className = 'theme-btn no-print'; b.setAttribute('aria-label', 'theme');
   b.onclick = () => localStorage.setItem('os_light', document.body.classList.toggle('light') ? '1' : '');

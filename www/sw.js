@@ -1,4 +1,4 @@
-const CACHE_NAME = 'optisolve-v2.4.1';
+const CACHE_NAME = 'optisolve-v2.5.3';
 const ASSETS = [
   './',
   './index.html',
@@ -10,7 +10,26 @@ const ASSETS = [
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/icon.svg'
+  './icons/icon.svg',
+  './modules/core.js',
+  './modules/decision_ext.js',
+  './modules/inventory_ext.js',
+  './modules/breakeven_ext.js',
+  './modules/queue_ext.js',
+  './modules/forecast_ext.js',
+  './modules/pert_ext.js',
+  './modules/goal_prog.js',
+  './modules/integer_prog.js',
+  './modules/mrp.js',
+  './modules/networks.js',
+  './modules/quality.js',
+  './modules/scoring.js',
+  './modules/simulation.js',
+  './modules/statistics.js',
+  './fonts/Cairo-Regular.ttf',
+  './fonts/Cairo-SemiBold.ttf',
+  './fonts/Cairo-Bold.ttf',
+  './fonts/Cairo-ExtraBold.ttf'
 ];
 
 self.addEventListener('install', (event) => {

@@ -65,7 +65,8 @@
       <span class="nav-num">⌂</span><span>${esc(dict.home)}</span>
     </button>
     <div class="nav-section-label">${esc(dict.menuModels)}</div>`;
-    MODEL_KEYS.forEach((key, idx) => {
+    const _allKeys = MODEL_KEYS.concat((window.OptiModules && window.OptiModules.order) || []);
+    _allKeys.forEach((key, idx) => {
       html += `<button type="button" class="nav-item ${state.view === key ? 'active' : ''}" data-view="${key}">
         <span class="nav-num">${idx + 1}</span><span>${esc(dict.models[key].name)}</span>
       </button>`;
@@ -128,7 +129,8 @@
   function renderHome(root) {
     const dict = t();
     el('pageTitle').textContent = dict.appName;
-    root.innerHTML = `<div class="home-grid">${MODEL_KEYS.map((key, i) => `
+    const _allKeys = MODEL_KEYS.concat((window.OptiModules && window.OptiModules.order) || []);
+    root.innerHTML = `<div class="home-grid">${_allKeys.map((key, i) => `
       <button type="button" class="model-card" data-open="${key}">
         <div class="model-card-head">
           <span class="model-chip">#${i + 1}</span>
@@ -165,7 +167,27 @@
       markov: renderMarkov,
       schedule: renderSchedule
     };
-    renderers[state.view](root);
+    const mod = window.OptiModules;
+    if (mod && mod.models && mod.models[state.view]) {
+      return mod.models[state.view].render(root);
+    }
+    const exts = (mod && mod.extensions && mod.extensions[state.view]) || [];
+    if (!exts.length) return renderers[state.view](root);
+    const activeId = mod.activeExt[state.view] || 'base';
+    const items = [{ id: 'base', ar: 'النموذج الأساسي', en: 'Standard' }].concat(exts);
+    root.innerHTML = `<div class="subtabs no-print" id="extSubTabs">${items.map((it) =>
+      `<button type="button" class="subtab ${it.id === activeId ? 'active' : ''}" data-ext="${esc(it.id)}">${esc(tr(it.ar, it.en))}</button>`
+    ).join('')}</div><div id="extMount"></div>`;
+    root.querySelectorAll('#extSubTabs .subtab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        mod.activeExt[state.view] = btn.dataset.ext;
+        renderView();
+      });
+    });
+    const mount = root.querySelector('#extMount');
+    const picked = exts.find((e) => e.id === activeId);
+    if (picked) picked.render(mount);
+    else renderers[state.view](mount);
   }
 
   // =========================================================
