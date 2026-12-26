@@ -36,6 +36,7 @@
   }
   function csv() {
     const rows = [...$('modelResult').querySelectorAll('.kpi, .kpi-card, tr')].map(e => [...(e.matches('tr') ? e.cells : e.children)].map(c => `"${c.textContent.trim().replace(/"/g, '""')}"`).join(','));
+    if (window.Native) return window.Native.saveCsv('\ufeff' + rows.join('\r\n'));
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.join('\r\n')], { type: 'text/csv' }));
     a.download = 'optisolve.csv';
@@ -54,7 +55,7 @@
       };
     }
     $('osCsv').onclick = csv;
-    $('osPrint').onclick = () => window.print();
+    $('osPrint').onclick = () => (window.Native ? window.Native.print() : window.print());
   });
   // keep typed values when the language changes
   document.addEventListener('click', (e) => {
@@ -62,6 +63,15 @@
     const saved = [...document.querySelectorAll('input[id], select[id]')].map(x => [x.id, x.value]);
     setTimeout(() => saved.forEach(([id, val]) => { if ($(id)) $(id).value = val; }), 0);
   }, true);
+  // rebuild the table when a size field changes, keeping typed values
+  document.addEventListener('change', (e) => {
+    const row = e.target.closest('.dims-row');
+    const btn = row && row.querySelector('button[id$="Resize"]');
+    if (!btn || e.target.tagName !== 'INPUT') return;
+    const saved = [...document.querySelectorAll('input[id], select[id]')].map(x => [x.id, x.value, x.closest('.dims-row')]);
+    btn.click();
+    saved.forEach(([id, val, dim]) => { if (!dim && $(id)) $(id).value = val; else if (dim && $(id) && $(id).tagName === 'SELECT') $(id).value = val; });
+  });
   const b = document.createElement('button');
   b.type = 'button'; b.textContent = '◐'; b.className = 'theme-btn no-print'; b.setAttribute('aria-label', 'theme');
   b.onclick = () => localStorage.setItem('os_light', document.body.classList.toggle('light') ? '1' : '');

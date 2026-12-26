@@ -12,7 +12,8 @@
     "build": "echo 'Static web app ready in www/'",
     "sync": "npx cap sync",
     "android": "npx cap open android",
-    "ios": "npx cap open ios"
+    "ios": "npx cap open ios",
+    "capacitor:copy:after": "node resources/native.js"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.0",

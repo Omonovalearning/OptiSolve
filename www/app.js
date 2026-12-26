@@ -374,8 +374,10 @@
       const ends = [b[i] + lo, b[i] + hi].map(v => v * flip).sort((p, q) => p - q);
       return `<tr><td>C${i+1}</td><td class="mono-ltr">${fmt(y,3)}</td><td class="mono-ltr">${ends.map(v => isFinite(v) ? fmt(v,3) : (v > 0 ? '∞' : '−∞')).join(' … ')}</td></tr>`;
     }).join('') + '</tbody></table></div>';
+    const vals = x.map((val, j) => [`X${j+1}`, val]).concat(A.map((r, i) => [`S${i+1}`, ops[i] === '=' ? 0 : Math.abs(b[i] - r.reduce((s, a, j) => s + a * x[j], 0))]));
+    const all = `<h3>${tr('قيم كل المتغيرات', 'All variable values')}</h3><div class="table-wrap"><table><tbody>${vals.map(([n, val]) => `<tr><td><strong>${n}</strong></td><td class="mono-ltr">${fmt(val,3)}</td></tr>`).join('')}</tbody></table></div>`;
     const graph = vars === 2 ? lpGraph(c, A, ops, b, x) : '';
-    showResult(kpiHtml(kpis) + note + tbl + graph + sens + `<h3>${tr('خطوات السمبلكس', 'Simplex steps')}</h3>` + steps);
+    showResult(kpiHtml(kpis) + note + all + tbl + graph + sens + `<h3>${tr('خطوات السمبلكس', 'Simplex steps')}</h3>` + steps);
   }
 
   function lpGraph(c, A, ops, b, opt) {
